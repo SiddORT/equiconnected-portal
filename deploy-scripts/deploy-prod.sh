@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export NVM_DIR="/root/.nvm"
+source "$NVM_DIR/nvm.sh"
+nvm use 24.14.0
+
 APP_DIR="/var/www/app.equiconnected.com"
 BRANCH="main"
 
