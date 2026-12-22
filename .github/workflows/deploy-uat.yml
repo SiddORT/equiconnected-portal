@@ -19,4 +19,4 @@ jobs:
           port: 22
           script: |
             cd /var/www/nodejs/uat.equiconnected.com
-            /usr/bin/env bash scripts/deploy.sh
+            /usr/bin/env bash deploy-scripts/deploy.sh

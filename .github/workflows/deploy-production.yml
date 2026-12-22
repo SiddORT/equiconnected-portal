@@ -1,0 +1,25 @@
+name: Deploy EquiConnected Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit SHA to deploy (leave blank for latest main)"
+        required: false
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Production VPS
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.PROD_VPS_HOST }}
+          username: root
+          key: ${{ secrets.PROD_VPS_SSH_KEY }}
+          port: 22
+          script: |
+            cd /var/www/app.equiconnected.com
+            /usr/bin/env bash deploy-scripts/deploy-prod.sh "${{ inputs.commit }}"
